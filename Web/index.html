@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIHOO 과제</title>
+
+    <script src="https://code.jquery.com/jquery-4.0.0-beta.min.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* 🎬 배경 영상 */
+        .video {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            top: 0;
+            left: 0;
+        }
+
+        .video video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.4);
+        }
+
+        /* 🎵 시작 화면 */
+        #intro {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 99999;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            cursor: pointer;
+            transition: 1s;
+        }
+
+        #intro h1 {
+            font-size: 3rem;
+            letter-spacing: 8px;
+            transition: 0.3s;
+        }
+
+        #intro:hover h1 {
+            transform: scale(1.05);
+            opacity: 0.8;
+        }
+
+        /* 공통 섹션 */
+        .section {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 60px;
+        }
+
+        /* 등장 애니메이션 */
+        .fade {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: 1s;
+        }
+
+        .fade.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 첫 화면 */
+        .hero {
+            justify-content: flex-start;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            line-height: 1.2;
+        }
+
+        /* 버튼 */
+        .btn {
+            margin-top: 20px;
+            display: inline-block;
+            padding: 15px 40px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            color: #fff;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        /* 패럴럭스 */
+        .parallax {
+            background: url('car.jpg') center/cover no-repeat;
+            background-attachment: fixed;
+        }
+
+        /* 중앙 정렬 */
+        .center {
+            justify-content: center;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="intro">
+        <h1>CLICK TO ENTER</h1>
+    </div>
+
+    <audio id="bgm" loop>
+        <source src="zero.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="video">
+        <video muted loop playsinline>
+            <source src="bo3.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <div class="section hero">
+        <div class="fade">
+            <h1>On the Road<br>to Employment</h1>
+        </div>
+    </div>
+
+    <div class="section center">
+        <div class="fade">
+            <h2>Polytech Web</h2>
+            <p>2601110297 이시후 과제</p>
+        </div>
+    </div>
+
+    <div class="section parallax"></div>
+
+    <div class="section center">
+        <div class="fade">
+            <h2>My Life Best Animation</h2>
+            <h2>Showcase the Best Moments</h2>
+
+            <a href="models.html" class="btn">
+                Start Now
+            </a>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            /* 🔥 스크롤 등장 애니메이션 (IntersectionObserver 표준 API 유지) */
+            const faders = document.querySelectorAll('.fade');
+            const appear = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('show');
+                    }
+                });
+            });
+            faders.forEach(el => appear.observe(el));
+
+            /* 🎵 jQuery 리팩토링: 음악 + 영상 제어 */
+            const $audio = $("#bgm");
+            const $video = $(".video video");
+
+            // 볼륨 설정 (DOM 요소에 접근하기 위해 [0] 사용)
+            $audio[0].volume = 0.3;
+
+            $("#intro").on("click", function() {
+                // 오디오 및 비디오 재생
+                $audio[0].play();
+                $video[0].play();
+
+                // 1초(1000ms) 동안 부드럽게 사라진 후 DOM에서 완전히 삭제
+                $(this).fadeOut(1000, function() {
+                    $(this).remove();
+                });
+            });
+        });
+    </script>
+
+</body>
+
+</html>
